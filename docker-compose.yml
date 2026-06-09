@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: asm523_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: asm523_db
+    ports:
+      - "3306:3306"
+    volumes:
+      # *.sql dosyalari ilk acilista alfabetik sirayla otomatik calisir
+      - ./sample_data/mysql_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ppassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: asm523_mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "password"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    # NOT: MSSQL imaji otomatik init dizini desteklemez. Sema yuklemek icin (container ayaga kalktiktan sonra):
+    # docker exec -i asm523_mssql /opt/mssql-tools18/bin/sqlcmd \
+    # -S localhost -U sa -P 'password' -C \
+    # -i /sample_data/mssql_init.sql
+    volumes:
+      - ./sample_data:/sample_data:ro
+
+  mongo:
+    image: mongo:7.0
+    container_name: asm523_mongo
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20

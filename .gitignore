@@ -1,0 +1,18 @@
+# Gizli baglanti bilgileri (sifre iceriyor!)
+.env
+
+# Program tarafindan otomatik uretilen rapor ciktisi
+docs/TEKNIK_RAPOR_OUTPUT.md
+
+# Python sanal ortami ve gecici dosyalar
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Loglar
+logs/
+
+# IDE
+.vscode/
+.idea/
